@@ -7,8 +7,9 @@ on:
   pull_request:
 
 jobs:
+  # Not ubuntu-latest: Ruby 3.3.7 is not built for the images after 24.04.
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,7 +32,7 @@ jobs:
         run: bundle exec rubocop
 
   rspec:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: lint
     env:
       PKG_CONFIG_PATH: /usr/lib/x86_64-linux-gnu/ImageMagick-6/pkgconfig:/usr/lib/x86_64-linux-gnu/ImageMagick-7/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig
