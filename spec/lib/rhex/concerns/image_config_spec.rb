@@ -23,6 +23,7 @@ RSpec.describe(Rhex::Concerns::ImageConfig) do
       raise "Unexpected rendering settings" if ([cube, axial] + derived).any? { |hex| hex.respond_to?(:image_config) }
       raise "Unexpected image config state" if cube.instance_variable_defined?(:@image_config)
 
+      require "rmagick"
       decorated = Rhex::Decorators::FlatToppedHex.new(axial, size: 2)
       Rhex::Draw::Hexagon.new(gc: Magick::Draw.new, hex: decorated).call
     RUBY

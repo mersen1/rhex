@@ -67,6 +67,8 @@ when endpoints are missing, and `Grid::PathNotFoundError` when unreachable.
 ### Rendering pipeline
 - `Grid#to_pic` builds an **oriented grid** then delegates to `GridToPic`, which draws via RMagick and
   writes `images/<filename>.png` under the project root.
+- `rmagick` is a development dependency, not a runtime one: `GridToPic#call` loads it when a grid is
+  drawn. Keep `require "rmagick"` and `Magick::` constants out of anything that loads with the gem.
 - Oriented grids (`FlatToppedGrid`, `PointyToppedGrid`) share `Concerns::OrientedGrid` and wrap each
   added hex in a screen-coordinate decorator (`Decorators::FlatToppedHex` / `PointyToppedHex`) computed
   from `hex_size`. `CanvasMarkups::AutoCanvasMarkup` centers the drawing.

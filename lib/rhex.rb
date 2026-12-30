@@ -6,7 +6,6 @@ require "yaml"
 require "delegate"
 require "forwardable"
 require "pathname"
-require "rmagick"
 
 require "rhex/native_ext" if Gem.find_files("rhex/native_ext").any?
 

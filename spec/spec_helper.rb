@@ -23,6 +23,8 @@ SimpleCov.start do
 end
 
 require "rhex"
+# The specs name the classes of Magick before anything is drawn.
+require "rmagick"
 
 Rhex::CubeHex.prepend(Rhex::Concerns::ImageConfig)
 

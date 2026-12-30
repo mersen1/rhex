@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "spec_helper"
+require "open3"
 
 RSpec.describe(Rhex) do
   describe ".root" do
@@ -8,6 +9,17 @@ RSpec.describe(Rhex) do
       expect(described_class.root).to(be_a(Pathname))
       expect(File).to(exist(described_class.root.join("lib", "rhex.rb")))
     end
+  end
+
+  it "loads all of its code without rmagick" do
+    output, status = Open3.capture2e(RbConfig.ruby, "-I", described_class.root.join("lib").to_s, "-e", <<~RUBY)
+      require "rhex"
+
+      Zeitwerk::Loader.eager_load_all
+      raise "rmagick is loaded" if defined?(Magick)
+    RUBY
+
+    expect(status.success?).to(be(true), output)
   end
 
   describe "font configuration" do

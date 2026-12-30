@@ -65,6 +65,14 @@ RSpec.describe(Rhex::GridToPic) do
         .to(raise_error(ArgumentError, /Path hex \(9, 0\) is not present in the grid/))
     end
 
+    it "tells what to add to the Gemfile when rmagick is missing" do
+      picture = described_class.new(hex_grid, hex_size: 2)
+      allow(picture).to(receive(:require).with("rmagick").and_raise(LoadError, "cannot load such file -- rmagick"))
+
+      expect { picture.call("example") }
+        .to(raise_error(LoadError, /add `gem "rmagick"` to your Gemfile \(cannot load such file -- rmagick\)/))
+    end
+
     it "raises on invalid filename" do
       expect { described_class.new(hex_grid, hex_size: 2).call("../etc/passwd") }
         .to(raise_error(ArgumentError, "Invalid filename"))

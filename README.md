@@ -5,14 +5,15 @@ Ruby toolkit for hexagonal grids based on cube/axial coordinates. It provides ge
 
 ## Requirements
 - Ruby 3.3.7 or newer (tested against 3.3.7)
-- ImageMagick installed on your system (needed for `rmagick`)
 - Bundler for development/test tasks
+- Only to draw grids with `to_pic`: ImageMagick on your system and the `rmagick` gem
 
 ## Installation
 Use the Git source with Bundler:
 ```ruby
 # Gemfile
 gem "rhex", git: "https://github.com/mersen1/rhex.git"
+gem "rmagick", "~> 6.0" # only if you draw grids with to_pic
 ```
 Then install and require:
 ```shell
@@ -237,6 +238,7 @@ a == b    # true
 - Each oriented grid exposes `#hex_size` and `#pointy_topped?`, and every added hex is wrapped in the appropriate decorator (`Rhex::Decorators::FlatToppedHex` or `Rhex::Decorators::PointyToppedHex`).
 
 ## Rendering to PNG
+- Drawing needs ImageMagick and the `rmagick` gem in your Gemfile. Rhex loads it on the first `to_pic`; everything else works without it.
 - Any grid can be rendered with `grid.to_pic("filename", hex_size: 64, orientation: Rhex::GridToPic::DEFAULT_ORIENTATION)`.
 - The renderer:
   - Builds an oriented grid (`:flat_topped` by default) and centers it automatically using `CanvasMarkups::AutoCanvasMarkup`.

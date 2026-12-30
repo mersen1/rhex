@@ -4,7 +4,6 @@ PATH
     rhex (3.3.3)
       dry-validation (~> 1.11)
       rgl (~> 0.6)
-      rmagick (~> 6.0)
       zeitwerk (~> 2.6)
 
 GEM
@@ -122,6 +121,7 @@ DEPENDENCIES
   pry-byebug (~> 3.9)
   racc (~> 1.8)
   rake (~> 13.3)
+  rmagick (~> 6.0)
   rhex!
   rspec (~> 3.11)
   rubocop (~> 1.30)

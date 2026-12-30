@@ -27,6 +27,8 @@ module Rhex
     end
 
     def call(filename)
+      load_rmagick
+
       gc.translate(center.x, center.y)
 
       grid.each { |hex| Draw::Hexagon.new(gc: gc, hex: hex).call }
@@ -39,6 +41,16 @@ module Rhex
     private
 
     attr_reader :grid, :path, :canvas_markup
+
+    # Only drawing needs rmagick, so the gem does not depend on it: whoever draws adds it to their
+    # own Gemfile. It is loaded here and not at the top of the file, because an application that eager
+    # loads its gems loads this file even if it never draws.
+    def load_rmagick
+      require "rmagick"
+    rescue LoadError => e
+      raise LoadError, "Drawing a grid needs ImageMagick and the rmagick gem, " \
+        "add `gem \"rmagick\"` to your Gemfile (#{e.message})"
+    end
 
     def draw_path_arrows
       return if path.nil?
